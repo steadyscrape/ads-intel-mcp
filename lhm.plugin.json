@@ -2,7 +2,7 @@
   "author": "SteadyScrape",
   "authorUrl": "https://github.com/steadyscrape",
   "cloudEndpoint": "https://mcp.steadyscrape.dev/ads/mcp",
-  "description": "Competitive ad research: Google Ads Transparency advertisers and ads, top TikTok ads. Read-only.",
+  "description": "Competitive ad research: Google Ads Transparency, TikTok top ads, Facebook Ads Library. Read-only.",
   "homepage": "https://mcp.steadyscrape.dev/ads",
   "identifier": "steadyscrape-ads-intel-mcp",
   "name": "SteadyScrape Ads Intel",
@@ -14,7 +14,8 @@
     "google-ads",
     "tiktok",
     "mcp",
-    "remote"
+    "remote",
+    "facebook"
   ],
   "tools": [
     {
@@ -201,6 +202,45 @@
       }
     },
     {
+      "name": "facebook_ads_library",
+      "title": "Facebook Ads Library (active Meta ads)",
+      "description": "For competitive ad research: See the active ads a Facebook Page is running, or the active Meta ads matching a search term, in one country. Reads Meta's public Ad Library (no login) and returns, per ad: creative text, headline, start date, platforms (Facebook, Instagram, Messenger, Audience Network, Threads), Page name and ID, and the Ad Library link. Give page_id, or page (Page name), or search_term. Up to 30 ads per call. Public ad creatives only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "Facebook Page ID (digits), or an Ad Library URL containing view_all_page_id."
+          },
+          "page": {
+            "type": "string",
+            "description": "Facebook Page name. The Page is matched by name in the Ad Library, then its active ads are read."
+          },
+          "search_term": {
+            "type": "string",
+            "description": "Keyword search across active ads."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter country code, or ALL (default US)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Ads to return (default 30, max 30)."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "title": "Facebook Ads Library (active Meta ads)"
+      }
+    },
+    {
       "name": "get_results",
       "title": "Get results of a longer run",
       "description": "Fetch the results of an earlier call on this server that returned a run_id because it took longer than about two minutes. Returns the status while it is still running. Free: the original run is billed.",
@@ -225,5 +265,5 @@
       }
     }
   ],
-  "version": "0.1.0"
+  "version": "1.1.0"
 }
